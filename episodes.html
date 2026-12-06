@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Episodes | TechPulse</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+<script src="js/episodes.js" defer></script>
+</head>
+
+<body class="episodes-page">
+
+<header class="header">
+<a href="index.html" class="logo">
+    <img src="assets/logo/logo.svg" alt="TechPulse Logo">
+</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+</header>
+
+<nav class="side-menu" id="sideMenu">
+<button class="close-menu" id="closeMenu" aria-label="Close menu">&times;</button>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="hosts.html">Hosts</a>
+<a href="episodes.html" aria-current="page">Episodes</a>
+<a href="subscribe.html">Subscribe</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<main>
+<section class="page-intro">
+<h1>Explore Episodes</h1>
+<p>Discover conversations about technology and innovation.</p>
+</section>
+
+<section class="episode-search">
+        <label for="episodeSearch">Search episodes by title or topic</label>
+        
+        <div class="search-box">
+        <input
+                    type="search"
+                    id="episodeSearch"
+                    placeholder="Search for AI, cybersecurity, startups..."
+        >
+        
+        <button type="button" id="searchButton">Search</button>
+        </div>
+        </section>
+        
+
+<section class="episode-list">
+<h2>Featured Episodes</h2>
+
+<div class="episode-grid" id="episodeGrid">
+
+    <article class="episode-card">
+        <h3>How AI Is Changing Our World</h3>
+        <p class="episode-topic">Artificial Intelligence</p>
+        <p>
+                Explore how artificial intelligence is changing
+                the way people work, communicate and solve problems.
+        </p>
+
+        <img src="assets/images/episodes/ai.jpg" alt="Artificial Intelligence Technology">
+    
+        <a href="episode-details.html?id=1">View Episode</a>
+        </article>
+        
+        <article class="episode-card">
+        <h3>The Rise of African Tech Startups</h3>
+        <p class="episode-topic">African Technology</p>
+        <p>
+                Discover how African entrepreneurs are using
+                technology to develop businesses and solve problems.
+        </p>
+
+        <img src="assets/images/episodes/african-startups.jpg" alt="African Tech Startups">
+    
+        <a href="episode-details.html?id=2">View Episode</a>
+        </article>
+        
+        <article class="episode-card">
+        <h3>Staying Safe in the Digital World</h3>
+        <p class="episode-topic">Cybersecurity</p>
+        <p>
+                Learn about common online threats and simple ways
+                to protect personal information.
+        </p>
+
+        <img src="assets/images/episodes/cybersecurity.jpg" alt="Cybersecurity">
+    
+        <a href="episode-details.html?id=3">View Episode</a>
+        </article>
+        
+        <article class="episode-card">
+        <h3>Digital Skills for the Future</h3>
+        <p class="episode-topic">Digital Education</p>
+        <p>
+                Explore important digital skills that can help
+                students and professionals prepare for the future.
+        </p>
+
+        <img src="assets/images/episodes/digital-skills.jpg" alt="Digital learning and computer skills ">
+    
+        <a href="episode-details.html?id=4">View Episode</a>
+        </article>
+        
+        <article class="episode-card">
+        <h3>Building a Business in the Digital Age</h3>
+        <p class="episode-topic">Entrepreneurship</p>
+        <p>
+                Discover how businesses can use digital tools
+                to reach customers and improve their services.
+        </p>
+
+        <img src="assets/images/episodes/digital-business.jpg" alt="Digital Entrepreneurship">
+    
+        <a href="episode-details.html?id=5">View Episode</a>
+        </article>
+        
+        <article class="episode-card">
+        <h3>The Future of Healthcare Technology</h3>
+        <p class="episode-topic">Health Technology</p>
+        <p>
+                Explore how digital technology can support
+                healthcare delivery and improve access to services.
+        </p>
+
+        <img src="assets/images/episodes/healthcare-tech.jpg" alt="Healthcare Technology">
+    
+        <a href="episode-details.html?id=6">View Episode</a>
+    </article>        
+</div>
+
+<p id="noResults" hidden>No matching episodes found.</p>
+</section>
+</main>
+
+<footer class="footer">
+<h3>TechPulse</h3>
+<p>African Perspectives. Global Conversations.</p>
+<p>&copy; 2026 TechPulse. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

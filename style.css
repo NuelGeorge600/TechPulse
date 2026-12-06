@@ -1,0 +1,856 @@
+/* =================================
+   1. GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: #080b1a;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: transparent;
+    color: #ffffff;
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+}
+
+/* =================================
+   2. PAGE BACKGROUNDS
+================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -12px;
+    z-index: -2;
+
+    background-image: var(--page-background);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    filter: blur(5px);
+    transform: scale(1.03);
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        rgba(5, 8, 25, 0.55),
+        rgba(9, 8, 30, 0.68)
+    );
+
+    pointer-events: none;
+}
+
+/* Different background for each page */
+
+.home-page {
+    --page-background: url("../assets/images/backgrounds/home.jpg");
+}
+
+.about-page {
+    --page-background: url("../assets/images/backgrounds/about.jpg");
+}
+
+.hosts-page {
+    --page-background: url("../assets/images/backgrounds/hosts.jpg");
+}
+
+.episodes-page {
+    --page-background: url("../assets/images/backgrounds/episodes.jpg");
+}
+
+.episode-details-page {
+    --page-background: url("../assets/images/backgrounds/episode-details.jpg");
+}
+
+.subscribe-page {
+    --page-background: url("../assets/images/backgrounds/subscribe.jpg");
+}
+
+.contact-page {
+    --page-background: url("../assets/images/backgrounds/contact.jpg");
+}
+
+.error-page {
+    --page-background: url("../assets/images/backgrounds/404.jpg");
+}
+
+/* =================================
+   3. HEADER AND LOGO
+================================= */
+
+.header {
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    box-sizing: border-box;
+}
+
+.logo img {
+    width: 150px;
+    max-height: 55px;
+    object-fit: contain;
+}
+
+.menu-toggle {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* =================================
+   4. SIDE NAVIGATION
+================================= */
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 280px;
+    height: 100vh;
+    background: #10132d;
+    padding: 80px 30px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    z-index: 20;
+    transition: right 0.3s ease;
+}
+
+.side-menu.open {
+    right: 0;
+}
+
+.side-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    transition: color 0.3s;
+}
+
+.side-menu a:hover,
+.side-menu a[aria-current="page"] {
+    color: #4e26c5;
+}
+
+.close-menu {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 15;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+.menu-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =================================
+   5. GENERAL CONTENT
+================================= */
+
+main {
+    width: 100%;
+    min-height: 70vh;
+    padding: 110px 7% 50px;
+    box-sizing: border-box;
+}
+
+h1, h2, h3 {
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 52px);
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #d1d5e5;
+}
+
+section {
+    margin-bottom: 60px;
+}
+
+/* =================================
+   6. BUTTONS
+================================= */
+
+.primary-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #7048e8, #a855f7);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(124, 58, 237, 0.35);
+}
+
+/* =================================
+   7. HOMEPAGE HERO
+================================= */
+
+.hero {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 750px;
+    gap: 20px;
+}
+
+.hero h1 {
+    color: white;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 600px;
+}
+
+/* =================================
+   8. EPISODE CARDS
+================================= */
+
+.featured-episodes,
+.episode-list {
+    text-align: center;
+}
+
+.featured-list,
+.episode-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.episode-card {
+    background: rgba(17, 20, 48, 0.85);
+    border: 1px solid rgba(167, 139, 250, 0.18);
+    border-radius: 12px;
+    padding: 22px;
+    text-align: left;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.episode-card:hover {
+    transform: translateY(-5px);
+    border-color: #8b5cf6;
+}
+
+.episode-card h3 {
+    margin-bottom: 12px;
+    color: white;
+    font-size: 20px;
+}
+
+.episode-card p {
+    margin-bottom: 15px;
+}
+
+.episode-card .episode-topic {
+    color: #b69aff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.episode-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 10px 0 15px;
+    display: block;
+}
+
+.episode-card a {
+    color: #b69aff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.episode-card a:hover {
+    color: white;
+}
+
+/* =================================
+   9. PAGE INTRO
+================================= */
+
+.page-intro {
+    text-align: center;
+    padding: 45px 0;
+}
+
+.page-intro h1 {
+    margin-bottom: 15px;
+}
+
+/* =================================
+   10. ABOUT PAGE
+================================= */
+
+.about-content,
+.topics {
+    max-width: 850px;
+    margin: 40px auto;
+}
+
+.about-content p {
+    margin-bottom: 18px;
+}
+
+.mission-vision {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.info-card {
+    background: rgba(17, 20, 48, 0.85);
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+.topics ul {
+    padding-left: 25px;
+}
+
+.topics li {
+    margin: 10px 0;
+    color: #d1d5e5;
+}
+
+/* =================================
+   11. HOST PAGE
+================================= */
+
+.hosts-content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+.demo-notice {
+    text-align: center;
+    color: #c4b5fd;
+    margin-bottom: 25px;
+}
+
+.host-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.host-card {
+    background: rgba(17, 20, 48, 0.88);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+    box-sizing: border-box;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.host-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 9px;
+    margin-bottom: 18px;
+}
+
+.host-card h2 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.host-role {
+    color: #b69aff;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+    .host-list {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .host-card {
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 18px;
+    }
+
+    .host-card img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+    }
+}
+
+/* =================================
+   12. EPISODE SEARCH
+================================= */
+
+.episode-search {
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.episode-search label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.episode-search input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #51417c;
+    border-radius: 6px;
+    background: rgba(17, 20, 48, 0.9);
+    color: white;
+    outline: none;
+}
+
+.episode-search input:focus {
+    border-color: #a78bfa;
+}
+
+/* =================================
+   13. EPISODE DETAILS
+================================= */
+
+.episode-detail {
+    max-width: 850px;
+    margin: 20px auto;
+}
+
+.back-link {
+    display: inline-block;
+    color: #b69aff;
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+.episode-detail h1 {
+    margin-bottom: 25px;
+}
+
+.episode-player {
+    background: rgba(17, 20, 48, 0.85);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.episode-description {
+    margin-bottom: 25px;
+}
+
+/* =================================
+   14. SUBSCRIBE PAGE
+================================= */
+
+.subscribe-content {
+    max-width: 950px;
+    margin: auto;
+    text-align: center;
+}
+
+.platform-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.platform-card {
+    background: rgba(17, 20, 48, 0.88);
+    padding: 30px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+.platform-card h3 {
+    margin-bottom: 12px;
+}
+
+/* =================================
+   15. CONTACT PAGE
+================================= */
+
+.contact-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.contact-information,
+.contact-form {
+    background: rgba(17, 20, 48, 0.85);
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.contact-information p {
+    margin: 15px 0;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: #0c1026;
+    border: 1px solid #51417c;
+    border-radius: 6px;
+    color: white;
+    font-family: inherit;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #a78bfa;
+}
+
+/* =================================
+   16. 404 PAGE
+================================= */
+
+.error-content {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+}
+
+.error-content h1 {
+    font-size: 90px;
+    color: #a78bfa;
+}
+
+/* =================================
+   17. FOOTER
+================================= */
+
+.footer {
+    text-align: center;
+    padding: 30px 15px;
+    background: rgba(5, 7, 20, 0.85);
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer h3 {
+    color: #b69aff;
+    margin-bottom: 8px;
+}
+
+.footer p {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+/* =================================
+   18. MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 900px) {
+
+    .featured-list,
+    .episode-grid,
+    .host-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .platform-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 15px 5%;
+    }
+
+    .logo img {
+        width: 125px;
+    }
+
+    main {
+        padding: 30px 5%;
+    }
+
+    .hero {
+        min-height: 350px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .featured-list,
+    .episode-grid,
+    .host-list,
+    .mission-vision,
+    .platform-list,
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+
+    .host-card img {
+        height: 280px;
+    }
+
+    .episode-card img {
+        height: 210px;
+    }
+
+    .page-intro {
+        padding: 30px 0;
+    }
+
+    .side-menu {
+        width: 260px;
+    }
+}
+
+/* =================================
+   19. HAMBURGER NAVIGATION
+================================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-toggle {
+    display: block;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 280px;
+    height: 100vh;
+    padding: 80px 30px 30px;
+    background: #10132d;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    z-index: 30;
+    transition: right 0.3s ease;
+}
+
+.side-menu.open {
+    right: 0;
+}
+
+.side-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+.side-menu a:hover,
+.side-menu a[aria-current="page"] {
+    color: #a78bfa;
+}
+
+.close-menu {
+    display: block;
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.menu-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 20;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+.menu-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =================================
+   20. FEATURED EPISODE BANNER
+================================= */
+
+.featured-banner {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    align-items: center;
+    gap: 30px;
+    padding: 22px;
+    margin: 35px 0 55px;
+    background: rgba(17, 20, 48, 0.82);
+    border: 1px solid rgba(167, 139, 250, 0.55);
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.featured-banner img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.featured-banner-content h2 {
+    margin: 15px 0;
+    font-size: 26px;
+}
+
+.featured-banner-content p {
+    margin-bottom: 20px;
+}
+
+.featured-label {
+    display: inline-block;
+    padding: 5px 13px;
+    border-radius: 20px;
+    background: #7028df;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+
+    .featured-banner {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .featured-banner img {
+        height: 200px;
+    }
+
+    .featured-banner-content h2 {
+        font-size: 22px;
+    }
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+}
+
+.search-box button {
+    cursor: pointer;
+}
